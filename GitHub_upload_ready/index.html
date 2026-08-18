@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Love Story ❤️</title>
+<style>
+:root{--bg:#160b19;--bg2:#34102b;--pink:#ff7eb8;--text:#fff7fb;--muted:#decbd6}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,sans-serif;color:var(--text)}
+body{background:radial-gradient(circle at 20% 15%,#ff7eb81c,transparent 30%),linear-gradient(135deg,var(--bg),var(--bg2));overflow-x:hidden}
+.screen{display:none;min-height:100vh;padding:40px 20px 110px;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.screen.active{display:flex;animation:in .6s ease}
+.card{width:min(700px,100%);padding:35px;border:1px solid #ffffff25;border-radius:28px;background:#ffffff10;backdrop-filter:blur(14px);box-shadow:0 25px 70px #0006}
+h1,h2{margin:10px 0 16px;line-height:1.1}h1{font-size:clamp(2.4rem,8vw,5rem)}h2{font-size:clamp(2rem,6vw,3.5rem)}
+p{color:var(--muted);line-height:1.65}.eyebrow{font-size:.75rem;letter-spacing:.17em;text-transform:uppercase;color:#ffd1e5}
+button{border:0;cursor:pointer;color:#fff}
+.primary{padding:14px 24px;border-radius:999px;background:linear-gradient(135deg,#ff9ac7,#d44f91);box-shadow:0 12px 30px #ff5c9d55}
+.secondary{padding:12px 20px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff2b}
+#passwordInput{display:block;width:min(420px,100%);margin:18px auto 12px;padding:14px;border-radius:14px;border:1px solid #ffffff25;background:#0003;color:#fff;text-align:center}
+.envelope-wrap{background:none;padding:20px}.envelope{width:min(360px,78vw);aspect-ratio:1.55;position:relative;filter:drop-shadow(0 24px 35px #0008);transition:.3s}
+.envelope:hover{transform:translateY(-5px)}.env{position:absolute;inset:0;border-radius:14px}.back{background:#f9e8f0}.front{background:#e4a1bf;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:4}.flap{background:#fff0f6;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:.8s;z-index:5}.paper{inset:12% 10%;background:#fff;z-index:2;transition:.8s}.seal{position:absolute;z-index:6;top:54%;left:50%;transform:translate(-50%,-50%);width:55px;height:55px;border-radius:50%;display:grid;place-items:center;background:#c62e6c}
+.envelope.open .flap{transform:rotateX(180deg);z-index:1}.envelope.open .paper{transform:translateY(-45%);z-index:6}.envelope.open .seal{opacity:0}
+.letter{max-width:760px;min-height:320px;text-align:left}.cursor{color:var(--pink)}.hidden{display:none}
+.gallery{
+  width:min(760px,90vw);
+  height:min(580px,62vh);
+  position:relative;
+  overflow:hidden;
+  border-radius:22px;
+  border:1px solid #fff2;
+  background:radial-gradient(circle at center,#2e182c,#0b080b);
+  box-shadow:0 20px 55px #0006;
+}
+.photo{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:opacity .45s ease, transform .45s ease;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:14px;
+  transform:scale(.985);
+}
+.photo.active{opacity:1;transform:scale(1)}
+.photo img{
+  display:block;
+  width:100%;
+  height:calc(100% - 72px);
+  object-fit:contain;
+  object-position:center;
+  border-radius:16px;
+  background:rgba(0,0,0,.18);
+}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:45px;height:45px;border-radius:50%;background:#0008;font-size:28px;z-index:3}.prev{left:12px}.next{right:12px}.dots{display:flex;gap:7px;justify-content:center;margin:15px;flex-wrap:wrap}.dot{width:9px;height:9px;border-radius:50%;padding:0;background:#fff4}.dot.active{background:var(--pink)}
+video{width:min(900px,100%);max-height:65vh;background:#000;border-radius:20px}
+.timeline{width:min(820px,100%);text-align:left}.event{padding:18px;margin:12px 0;border-radius:18px;background:#ffffff0d;border:1px solid #fff2}
+.heart{font-size:110px;animation:pulse 1.6s infinite}
+.music{position:fixed;z-index:99;left:50%;bottom:15px;transform:translateX(-50%);padding:10px 14px;border-radius:999px;background:#ffffff12;border:1px solid #fff2;display:flex;align-items:center;gap:8px;backdrop-filter:blur(12px)}
+.music button{width:34px;height:34px;border-radius:50%;background:#ffffff12}.music input{width:75px}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.pheart{position:absolute;bottom:-30px;animation:up linear forwards}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{transform:scale(1.15)}}
+@keyframes up{to{transform:translateY(-115vh) translateX(var(--x));opacity:0}}
+@media(max-width:700px){
+  .music{flex-wrap:wrap;justify-content:center}
+  .gallery{height:62vh}
+  .photo{padding:10px}
+  .photo img{height:calc(100% - 82px)}
+  .photoCaption{font-size:.84rem;padding:8px 10px}
+}
+
+.photoCaption{
+  width:min(92%,700px);
+  margin-top:9px;
+  padding:9px 13px;
+  border-radius:14px;
+  background:#0008;
+  color:#fff;
+  line-height:1.45;
+  text-align:center;
+  font-size:.95rem;
+  backdrop-filter:blur(8px);
+  flex:0 0 auto;
+}
+.videoWrap{width:min(900px,100%);padding:8px;border-radius:22px;background:#ffffff0d;border:1px solid #fff2}
+.videoWrap video{display:block;width:100%;max-height:65vh;border-radius:16px;background:#000}
+.videoCaption{padding:12px 10px 5px;color:var(--muted);line-height:1.55}
+.videoNav{display:flex;align-items:center;gap:14px;justify-content:center}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+
+<section id="landing" class="screen active">
+  <div class="card">
+    <div class="eyebrow">A little surprise for emyyyy</div>
+    <h1 id="welcome"></h1>
+    <p>This little surprise was made especially for emyyyy. ❤️<br>Open it on 23/08/2026 🎂</p>
+    <button id="start" class="primary">Start the surprise →</button>
+  </div>
+</section>
+
+<section id="envelopeScreen" class="screen">
+  <div class="eyebrow">Step 1</div><h2>Open the envelope</h2><p>Tap it once.</p>
+  <button id="envelopeButton" class="envelope-wrap" aria-label="Open envelope">
+    <div id="envelope" class="envelope">
+      <div class="env back"></div><div class="env paper"></div><div class="env front"></div><div class="env flap"></div><div class="seal">❤</div>
+    </div>
+  </button>
+</section>
+
+<section id="password" class="screen">
+  <div class="card">
+    <div style="font-size:2.4rem">🔒</div>
+    <div class="eyebrow">Private memory</div><h2>Enter the password</h2>
+    <input id="pw" type="password" placeholder="Enter password">
+    <button id="unlock" class="primary">Unlock</button>
+    <p id="err" style="min-height:24px;color:#ffb0ca"></p>
+  </div>
+</section>
+
+<section id="letter" class="screen">
+  <div class="card letter">
+    <div class="eyebrow">A letter from <span id="sender"></span></div>
+    <div id="typed" style="font-family:Georgia,serif;font-size:1.2rem;line-height:2"></div><span class="cursor">▋</span>
+    <br><br><button id="toGallery" class="primary hidden">Keep going →</button>
+  </div>
+</section>
+
+<section id="galleryScreen" class="screen">
+  <div class="eyebrow">Step 3</div><h2>Our memories</h2><p>Use the arrows to browse.</p>
+  <div class="gallery"><button id="prev" class="nav prev">‹</button><div id="gallery"></div><button id="next" class="nav next">›</button></div>
+  <div id="dots" class="dots"></div>
+  <button id="toVideo" class="primary">Next memory →</button>
+</section>
+
+<section id="videoScreen" class="screen">
+  <div class="eyebrow">Step 4</div><h2>Little videos for you</h2>
+  <div class="videoWrap">
+    <video id="video" controls playsinline></video>
+    <div id="videoCaption" class="videoCaption"></div>
+  </div>
+  <div class="videoNav">
+    <button id="videoPrev" class="secondary">‹</button>
+    <span id="videoCount"></span>
+    <button id="videoNextBtn" class="secondary">›</button>
+  </div>
+  <button id="toTimeline" class="primary">Continue →</button>
+</section>
+
+<section id="timelineScreen" class="screen">
+  <div class="eyebrow">Step 5</div><h2>Our timeline</h2><div id="timeline" class="timeline"></div>
+  <button id="toFinal" class="primary">One last thing →</button>
+</section>
+
+<section id="finalScreen" class="screen">
+  <div class="card">
+    <div class="eyebrow">For you</div><div class="heart">❤</div>
+    <h2 id="final"></h2><p>Always, <span id="finalSender"></span></p>
+    <button id="replay" class="secondary">Replay ↻</button>
+  </div>
+</section>
+
+<div class="music">
+  <span>🎵</span>
+  <button id="play">▶</button><button id="pause">Ⅱ</button><button id="mute">🔊</button>
+  <input id="vol" type="range" min="0" max="1" step=".05" value=".7">
+</div>
+
+<audio id="audio" preload="auto" loop src="assets/music/background.mp3"></audio>
+
+<script>
+const CONFIG={
+password:"2386",
+sender:"Hassan",
+receiver:"emyyyy",
+welcome:"Happy Birthday, emyyyy ❤️",
+letter:[
+"حياتي وكل ما ليا ونور عيني، مش عارف أقول إيه وربنا أوصف بيه إزاي. أنا بحبك ومبسوط معاك وبدعي ربنا يخلينا لبعض وميفرقناش أبدا يارب. ❤️",
+"أنا بكتب الرسالة دي من قبل عيد ميلادك بكام يوم، تحديدا ساعة ماتش برشلونة اللي بيتلعب يوم الحد وانتي قاعدة تزعقي فيا وتقوليلي قوم اعمل التاسك وانا بحاول اخبي ومش ابين انا بعمل اي علشان محرقش المفاجاه سوري يعني انتي باعتالي رساله دلوقتي ثانيه بس وهرد عليكي علي ما اجمع كلمتين حلوين اوعي تزعلي مني ❤️",
+"ان شاء الله علي يجي يوم عيد ميلادك نكون مبسوطين مع بعض ومفيش اي حاجه بينا غير كل خير سوري طولت عليك بتفاصيل كتير بس مبرتاحش وانا بتكلم كتير غير معاك.",
+"اخيرا بقا علشان مطولش عليك يعني دي هتبقي اخر حاجه في الرساله او في الهديه كلها تقريها ف حابب اقولك كل سنه وانت طيب يعمري وعقبال كل سنه وانت معيا وميحرمنيش منك ابدا وكل عيد ميلاد ليك واحنا مع بعض يقلبي. Happy Birthday, emyyyy ❤️ أتمنى الهدية تكون عجبتك. معلش اللي قدرت اعمله دلوقتي ان شاء الله بعد كدا اعملك واجيبلك هدايا احسن بس قولت ميعديش عيد ميلادك من غير ذكري حلوه لينا يارب تعجبك يارب. 🎂💗",
+"وفي النهايه يعني عايز اقولك اوعي تزعل مني مهما حصل اعرف اني بحبك واكيد عمري ما قصدي ازعلك يقلبي ومفيش حاجه انهي بيها الخطاب دا اكتر من كلمه بحبك ينور عيني 🥹🫶💗💋🙈"
+],
+final:"Happy Birthday, emyyyy 💗🎂",
+photos:["assets/images/photo1.jpg","assets/images/photo2.jpg","assets/images/photo3.jpg","assets/images/photo4.jpg","assets/images/photo5.jpg","assets/images/photo6.jpg","assets/images/photo7.jpg"],
+captions:["اول مره قولتلي بحبك مكنتش مصدق نفسي ساعتها", "صوره الاسناب طبعا واول ماتشي في الدنيا والعوده من بعد الغياب للسناب بعد الازاله", "من احلي الصور اللي بحبها ل ايمي روح قلبي وعمري وكل ما ليا", "ودي كمان برضو قمر مووووووووووووووووووووووووووووت", "كنا مبسوطين قوي ساعتها ربنا يديم الانبساط بينا يروحي", "طبعا ايمي بالفستان قمرررررررررررررررر مووووووووووووووووووووووووتتتتتتت", "تسمحلي ابوووووووووسسس القمر دااااا 😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘"],
+videos:["assets/videos/video1.mp4","assets/videos/video2.mp4"],
+videoCaptions:["يروحي اجمل خدود في الدنيا يوم الهنا لما يبقوا بتوعي ويبقوا ليا براحتي بقا اعععععععععععععععععععععععععععععع", "لما يويو ابننا تم شهر اعععععععععععععععع يارب عقبال الميون واحنا مع بعض يروحي"],
+music:"assets/music/background.mp3",
+timeline:[
+["05/08/2026","أول يوم اتقابلنا فيه ❤️"],
+["12/2025","أول مرة اتكلمنا فيها ❤️"],
+["17/07/2026","أول مرة اعترفتلها بحبي ❤️"],
+["26/07/2026","أول مرة اعترفت ليا بحبها ليا ❤️"]
+]
+};
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");scrollTo(0,0)}
+$("welcome").textContent=CONFIG.welcome;$("sender").textContent=CONFIG.sender;$("finalSender").textContent=CONFIG.sender;$("final").textContent=CONFIG.final;
+const audio=$("audio");audio.volume=.7;$("video").src=CONFIG.video;
+
+function playMusic(){audio.play().catch(e=>console.warn("Music:",e))}
+$("start").onclick=()=>{playMusic();show("envelopeScreen")};
+$("envelopeButton").onclick=async()=>{$("envelope").classList.add("open");await new Promise(r=>setTimeout(r,900));show("password")};
+function unlock(){if($("pw").value===CONFIG.password){$("err").textContent="";show("letter");typeLetter()}else{$("err").textContent="Wrong password ❤️"}}
+$("unlock").onclick=unlock;$("pw").onkeydown=e=>{if(e.key==="Enter")unlock()};
+async function typeLetter(){let box=$("typed");box.innerHTML="";$("toGallery").classList.add("hidden");for(const line of CONFIG.letter){let d=document.createElement("div");box.appendChild(d);for(const c of line){d.textContent+=c;await new Promise(r=>setTimeout(r,28))}await new Promise(r=>setTimeout(r,300))}$("toGallery").classList.remove("hidden")}
+$("toGallery").onclick=()=>show("galleryScreen");
+
+const gallery=$("gallery"),dots=$("dots");let idx=0;
+CONFIG.photos.forEach((src,i)=>{
+  let d=document.createElement("div");
+  d.className="photo"+(i===0?" active":"");
+  let im=document.createElement("img");
+  im.src=src;
+  im.alt="Memory "+(i+1);
+  let cap=document.createElement("div");
+  cap.className="photoCaption";
+  cap.textContent=CONFIG.captions[i] || "";
+  d.appendChild(im);
+  d.appendChild(cap);
+  gallery.appendChild(d);
+  let b=document.createElement("button");
+  b.className="dot"+(i===0?" active":"");
+  b.onclick=()=>setPhoto(i);
+  dots.appendChild(b)
+});
+function setPhoto(n){idx=(n+CONFIG.photos.length)%CONFIG.photos.length;gallery.querySelectorAll(".photo").forEach((x,i)=>x.classList.toggle("active",i===idx));dots.querySelectorAll(".dot").forEach((x,i)=>x.classList.toggle("active",i===idx))}
+$("prev").onclick=()=>setPhoto(idx-1);$("next").onclick=()=>setPhoto(idx+1);$("toVideo").onclick=()=>{videoIndex=0;loadVideo();show("videoScreen")};
+let videoIndex=0;
+function loadVideo(){
+  $("video").src=CONFIG.videos[videoIndex];
+  $("video").load();
+  $("videoCaption").textContent=CONFIG.videoCaptions[videoIndex]||"";
+  $("videoCount").textContent=`${videoIndex+1} / ${CONFIG.videos.length}`;
+}
+$("videoPrev").onclick=()=>{videoIndex=(videoIndex-1+CONFIG.videos.length)%CONFIG.videos.length;loadVideo()};
+$("videoNextBtn").onclick=()=>{videoIndex=(videoIndex+1)%CONFIG.videos.length;loadVideo()};
+$("toTimeline").onclick=()=>show("timelineScreen");
+
+CONFIG.timeline.forEach(x=>{let d=document.createElement("div");d.className="event";d.innerHTML="<b>"+x[0]+"</b><p>"+x[1]+"</p>";$("timeline").appendChild(d)});
+$("toFinal").onclick=()=>show("finalScreen");
+$("replay").onclick=()=>{ $("envelope").classList.remove("open");$("pw").value="";$("err").textContent="";setPhoto(0);$("video").pause();$("video").currentTime=0;show("landing")};
+
+$("play").onclick=playMusic;$("pause").onclick=()=>audio.pause();$("mute").onclick=()=>{audio.muted=!audio.muted;$("mute").textContent=audio.muted?"🔇":"🔊"};$("vol").oninput=e=>audio.volume=+e.target.value;
+for(let i=0;i<12;i++)setTimeout(()=>heart(),i*400);setInterval(heart,1300);
+function heart(){let h=document.createElement("span");h.className="pheart";h.textContent=Math.random()>.5?"❤":"♡";h.style.left=Math.random()*100+"%";h.style.fontSize=(12+Math.random()*16)+"px";h.style.setProperty("--x",(-80+Math.random()*160)+"px");h.style.animationDuration=(7+Math.random()*7)+"s";$("hearts").appendChild(h);setTimeout(()=>h.remove(),15000)}
+</script>
+</body>
+</html>
